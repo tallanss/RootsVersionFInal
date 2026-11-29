@@ -67,7 +67,15 @@ const Header = () => {
           .ios-header.scrolled{ max-width:1160px !important; border-radius:999px; }
         }
         @media (min-width:992px){ .header-cta-wrap{ display:flex !important; } }
-        @media (max-width:991px){ .header-cta-wrap{ display:none !important; } }
+        @media (max-width:991px){
+          /* Mobile : burger à gauche, logo juste à côté ; le bouton « devis »
+             apparaît à droite UNIQUEMENT au scroll (header .scrolled). */
+          .ios-header{ justify-content:flex-start !important; gap:10px; }
+          .header-burger{ order:-1; }
+          .header-cta-wrap{ order:2; margin-left:auto; display:none !important; }
+          .ios-header.scrolled .header-cta-wrap{ display:flex !important; }
+          .header-cta{ padding:8px 14px !important; font-size:12.5px !important; }
+        }
 
         /* === Panneau de menu mobile plein écran === */
         .mobile-menu{ position:fixed; inset:0; z-index:49; background:rgba(26,22,18,.35);
